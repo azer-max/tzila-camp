@@ -128,16 +128,72 @@ function doPost(e) {
   }
 }
 
-function doGet() {
-  return ContentService
-    .createTextOutput(JSON.stringify({
-      status: 'active',
-      message: 'Form submission endpoint is ready',
-      ticketOptions: [
-        {name: 'Party Only', price: 1200},
-        {name: 'Overnight', price: 2700},
-        {name: 'Two Nights', price: 5000}
-      ]
-    }))
-    .setMimeType(ContentService.MimeType.JSON);
+function doGet(e) {
+  try {
+    var action = (e && e.parameter && e.parameter.action) ? e.parameter.action : 'getAll';
+
+    // Default / ?action=getAll → return every saved row from the sheet
+    if (action === 'getAll' || action === 'data') {
+      var ss = SpreadsheetApp.getActiveSpreadsheet();
+      var sheet = ss.getSheetByName(SHEET_NAME) || ss.insertSheet(SHEET_NAME);
+      var lastRow = sheet.getLastRow();
+      var lastCol = sheet.getLastColumn();
+
+      if (lastRow === 0 || lastCol === 0) {
+        return ContentService
+          .createTextOutput(JSON.stringify({
+            success: true,
+            count: 0,
+            headers: [],
+            data: []
+          }))
+          .setMimeType(ContentService.MimeType.JSON);
+      }
+
+      var values = sheet.getRange(1, 1, lastRow, lastCol).getValues();
+      var headers = values[0];
+      var rows = [];
+
+      for (var i = 1; i < values.length; i++) {
+        var row = {};
+        for (var j = 0; j < headers.length; j++) {
+          var cell = values[i][j];
+          // Serialize dates as ISO strings for JSON
+          row[headers[j]] = (cell instanceof Date) ? cell.toISOString() : cell;
+        }
+        rows.push(row);
+      }
+
+      return ContentService
+        .createTextOutput(JSON.stringify({
+          success: true,
+          count: rows.length,
+          headers: headers,
+          data: rows
+        }))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
+
+    // ?action=status → health check only
+    return ContentService
+      .createTextOutput(JSON.stringify({
+        status: 'active',
+        message: 'Form submission endpoint is ready',
+        ticketOptions: [
+          {name: 'Party Only', price: 1200},
+          {name: 'Overnight', price: 2700},
+          {name: 'Two Nights', price: 5000}
+        ]
+      }))
+      .setMimeType(ContentService.MimeType.JSON);
+
+  } catch (error) {
+    return ContentService
+      .createTextOutput(JSON.stringify({
+        success: false,
+        error: error.toString(),
+        message: 'Failed to read sheet data.'
+      }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
 }
