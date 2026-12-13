@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Form with Bootstrap</title>
+    <link
+      href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.3/dist/umd/popper.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@7.12.15/dist/sweetalert2.all.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding-top: 20px;
+            margin: 0;
+            width: 100%;
+
+            height: 1200px; border: none;
+        }
+      .form-container {
+        background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      }
+      div .form-group{
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+        }
+        label {
+            font-weight: bold;
+        }
+    </style>
+  </head>
+  <body class="bg-light">
+    <div class="container">
+      <div class="form-container">
+        <h4 class="text-center mb-4">Form Submission</h4>
+        <form id="submit-to-google-sheet">
+                    
+          <!-- Section 1 -->
+          <div class="form-group">
+            <label for="fullName">Full Name *</label>
+            <input
+              type="text"
+              class="form-control"
+              id="fullName"
+              name="fullName"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email *</label>
+            <input
+              type="email"
+              class="form-control"
+              id="email"
+              name="email"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone Number *</label>
+            <input
+              type="tel"
+              class="form-control"
+              id="phone"
+              name="phone"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="gender">Gender *</label>
+            <select class="form-control" id="gender" name="gender" required>
+              <option value="" disabled selected hidden>Choose...</option>
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="age">Age *</label>
+            <input
+              type="number"
+              class="form-control"
+              id="age"
+              name="age"
+              required
+            />
+          </div>
+          <!-- Data of tecket section -->
+          <div class="form-group">
+            <label for="ticketOption">Ticket Option *</label>
+            <select class="form-control" id="ticketOption" name="ticketOption" required>
+              <option value="" disabled selected hidden>Choose...</option>
+              <option value="Party Only">Party Only</option>
+              <option value="Party + Accommodation">Party + Accommodation</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="numPeople">Number of People Attending (including yourself) *</label>
+            <input
+              type="number"
+              class="form-control"
+              id="numPeople"
+              name="numPeople"
+              min="1"
+              placeholder="Enter number of people"
+              required
+            />
+          </div>
+          <div class="form-group" id="singleoption" style="display: none;">
+            <label>Single Tent if you need (800EGP)</label>
+            <div style="display: flex; gap: 10px; align-items: center;">
+              <div class="form-group" style="flex: 1;">
+                <label for="numSingle">No.single tent:</label>
+                <input
+                  type="number"
+                  class="form-control"
+                  id="numSingle"
+                  name="numSingle"
+                  min="0"
+                  value="0"
+                />
+              </div>
+            </div>
+            <p id="singleError" style="color: red; display: none;">
+              ⚠️ Total tent single must equal or less than the number of people attending.
+            </p>
+          </div>
+          <div class="form-group">
+            <label for="safari">Would you like to add a Safari to your package? *</label>
+            <select class="form-control" id="safari" name="safari" required>
+              <option value="Yes">Yes</option>
+              <option value="No" selected>No</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="groupMembers">List the names of group members, separated by commas.</label>
+            <textarea
+              class="form-control"
+              id="groupMembers"
+              name="groupMembers"
+              placeholder="Example: John, Sarah, Ahmed."
+            ></textarea>
+          </div>
+          <div class="form-group" id="genderSelection" style="display: none;">
+            <label>Gender Breakdown:</label>
+            <div style="display: flex; gap: 10px; align-items: center;">
+              <div class="form-group" style="flex: 1;">
+                <label for="numMales">No. Males:</label>
+                <input
+                  type="number"
+                  class="form-control"
+                  id="numMales"
+                  name="numMales"
+                  min="0"
+                  value="0"
+                />
+              </div>
+              <div class="form-group" style="flex: 1;">
+                <label for="numFemales">No. Females:</label>
+                <input
+                  type="number"
+                  class="form-control"
+                  id="numFemales"
+                  name="numFemales"
+                  min="0"
+                  value="0"
+                />
+              </div>
+            </div>
+            <p id="genderError" style="color: red; display: none;">
+              ⚠️ Total males and females must equal the number of people attending.
+            </p>
+          </div>
+          
+
+          <div class="form-group">
+            <label for="hearAbout">How did you hear about this event?</label>
+            <select class="form-control" id="hearAbout" name="hearAbout" required>
+              <option value="" disabled selected hidden>Choose...</option>
+              <option value="socialmedia">Social Media</option>
+              <option value="friendsfamily">Friends/Family</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="notes">Additional Notes or Special Requests</label>
+            <textarea
+              class="form-control"
+              id="notes"
+              name="notes"
+            ></textarea>
+          </div>
+
+          <!-- Section 2 -->
+          <div class="form-group">
+            <h5>Payment Details</h5>
+            <p id="pricedetails">Price of one ticket: 0 Egp</p>
+            <p id="totalCost">Total Cost: 0 Egp</p>
+          </div>
+
+          <div class="form-group">
+            <label for="paymentMethod">Preferred Payment Method *</label>
+            <select class="form-control" id="paymentMethod" name="paymentMethod" required>
+              <option value="" disabled selected hidden>Choose...</option>
+              <option value="Bank Transfer">Bank Transfer</option>
+              <option value="Instapay">Instapay</option>
+            </select>
+          </div>
+
+          <!-- Section 3: Instapay -->
+          <div class="form-group" id="instapaySection" style="display: none;">
+            <h6 style="background-color: #b79346; padding: 10px; font-weight: bold; text-align: center;">Instapay</h6>
+            <div style="background-color: #d3d3d3; padding: 15px;">
+              <div style="text-align: center; margin-bottom: 15px;">
+                <img 
+                  src="https://i0.wp.com/freecompany.ae/wp-content/uploads/2021/10/banks-2_uae_First-Abu-Dhabi-Bank.png" 
+                  alt="Bank Logo" 
+                  style="width: 200px;"
+                  
+                />
+              </div>
+              <p><strong>Name:</strong> S Adventure Club
+                <button  type="button" onclick="copyToClipboard('S Adventure Club')" class="btn btn-link">
+                  <i class="fa-regular fa-copy"></i>
+                </button>
+              </p>
+              <p><strong>Branch:</strong> First Abu Dhabi Bank Misr, Triumph
+                <button  type="button"onclick="copyToClipboard('First Abu Dhabi Bank Misr, Triumph')" class="btn btn-link">
+                  <i class="fa-regular fa-copy"></i>
+                </button>
+              </p>
+              <p><strong>Account No.:</strong> 003184800002
+                <button type="button" onclick="copyToClipboard('003184800002')" class="btn btn-link">
+                  <i class="fa-regular fa-copy"></i>
+                </button>
+              </p>
+              <label for="instapayId"><strong>Instapay User*</strong></label>
+              <input
+                type="text"
+                class="form-control"
+                id="instapayId"
+                name="instapayId"
+                placeholder="Enter your Instapay user"
+              />
+            </div>
+          </div>
+          
+
+          <!-- Section 4: Bank Transfer -->
+          <div class="form-group" id="bankTransferSection" style="display: none;">
+            <h6 style="background-color: #b79346; padding: 10px; font-weight: bold; text-align: center;">Bank Transfer</h6>
+            <div style="background-color: #d3d3d3; padding: 15px;">
+              <div style="text-align: center; margin-bottom: 15px;">
+                <img 
+                  src="https://i0.wp.com/freecompany.ae/wp-content/uploads/2021/10/banks-2_uae_First-Abu-Dhabi-Bank.png" 
+                  alt="Bank Logo" 
+                  style="width: 200px;"
+                  
+                />
+              </div>
+              <p><strong>Name:</strong> S Adventure Club
+                <button type="button" onclick="copyToClipboard('S Adventure Club')" class="btn btn-link">
+                  <i class="fa-regular fa-copy"></i>
+                </button>
+              </p>
+              <p><strong>Branch:</strong> First Abu Dhabi Bank Misr, Triumph
+                <button type="button"  onclick="copyToClipboard('First Abu Dhabi Bank Misr, Triumph')" class="btn btn-link">
+                  <i class="fa-regular fa-copy"></i>
+                </button>
+              </p>
+              <p><strong>Account No.:</strong> 003184800002
+                <button type="button" onclick="copyToClipboard('003184800002')" class="btn btn-link">
+                  <i class="fa-regular fa-copy"></i>
+                </button>
+              </p>
+              <p><strong>Swift Code:</strong> NBADEGCAXXX
+                <button type="button" onclick="copyToClipboard('NBADEGCAXXX')" class="btn btn-link">
+                  <i class="fa-regular fa-copy"></i>
+                </button>
+              </p>
+              <p><strong>IBAN:</strong> EG 42 001900240000 0031848 00002
+                <button type="button" onclick="copyToClipboard('EG 42 001900240000 0031848 00002')" class="btn btn-link">
+                  <i class="fa-regular fa-copy"></i>
+                </button>
+              </p>
+              <label for="banktransfer">your bank no.*</label>
+              <input
+                type="text"
+                class="form-control"
+                id="banktransfer" 
+                name="banktransfer"
+              />
+            </div>
+          </div>
+          
+          
+          
+          <div class="form-group" id="roomAllocation" style="display: none;">
+            <label for="total cost"></label>
+            <label for="Approve"></label>
+            <label for="serial"></label>
+          </div>
+
+          <div id="upload" class="form-group mt-2"style="display: none;">
+                <label for="media" class="form-check-label">Upload Screenshot :</label>
+                <input class="form-control-file" type="file" name="media" id="media" accept="image/*"required/>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">
+            Submit
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <script>
+        const scriptURL =                       
+        "https://script.google.com/macros/s/AKfycbziUkVOBva-UbBWbzXdFjhbI5Mw98y06-mVV3IRO9G8KcAlc0Ey0_x-KszQF0xyNHxc/exec";
+        const form = document.forms["submit-to-google-sheet"];
+        const fileInput = document.getElementById("media");
+        const numPeopleInput = document.getElementById('numPeople');
+        const singleoption  = document.getElementById('singleoption');
+        const numSingle = document.getElementById('numSingle');
+        const genderSelection = document.getElementById("genderSelection");
+        const numMalesInput = document.getElementById("numMales");
+        const numFemalesInput = document.getElementById("numFemales");
+        const ticketOptionSelect = document.getElementById('ticketOption');
+        const safariSelect = document.getElementById('safari');
+        const totalCostInput = document.getElementById('totalCost');
+        const pricedetails = document.getElementById('pricedetails');
+        const paymentMethod = document.getElementById("paymentMethod");
+        const instapaySection = document.getElementById("instapaySection");
+        const bankTransferSection = document.getElementById("bankTransferSection");
+        const messageElement = document.getElementById('message');
+        const Upload = document.getElementById('upload');
+        const summaryText = document.getElementById("summaryText");
+        const singleError = document.getElementById("singleError");
+        const instapayId= document.getElementById("instapayId");
+        const PARTY_ONLY_COST = 2200;
+        const PARTY_ACCOMMODATION_COST = 3200;
+        const SAFARI_COST = 1000;
+        const single_Cost=600;
+        var totalCost =0;
+    
+
+    function disable(){
+      const numPeople = parseInt(numPeopleInput.value) || 0;
+      const ticketOption = ticketOptionSelect.value;
+      
+      if (numPeople === 1) {
+        genderSelection.style.display = "none";
+        if(ticketOption === "Party + Accommodation"){
+          singleoption.style.display = "block";
+          numSingle.value=1;
+          numSingle.disabled = true; // Disable the input field
+
+        }
+
+      } else if (numPeople>= 2 && ticketOption === "Party + Accommodation"){
+        singleoption.style.display = "block";
+        genderSelection.style.display = "block";
+        numSingle.value=0;
+        numSingle.disabled = false; // Disable the input field
+      }
+      if(ticketOption === "Party Only"){
+        numSingle.value=0;
+        singleoption.style.display = "none";
+        genderSelection.style.display = "none";
+      }
+       calculateTotalCost();
+    }
+    function calculateTotalCost() {
+      const numPeople = parseInt(numPeopleInput.value) || 0;
+      const ticketOption = ticketOptionSelect.value;
+      const safariOption = safariSelect.value;
+      const singletent =parseInt(numSingle.value) || 0;
+      var singlevalue = singletent*800;
+
+      
+      let ticketCost = ticketOption === 'Party Only' ? PARTY_ONLY_COST : PARTY_ACCOMMODATION_COST;
+
+      if (safariOption === 'Yes') {
+        ticketCost += SAFARI_COST;
+      }
+      if(singlevalue==0){
+      totalCost = ticketCost * numPeople;
+      pricedetails.textContent = `Price of one ticket: ${ticketCost} EGP`;
+      totalCostInput.textContent = `Total Cost: ${totalCost} EGP`;
+      }else{
+      totalCost = ticketCost * numPeople;
+      pricedetails.textContent = `Price of one ticket: ${ticketCost} EGP`;
+      totalCostInput.textContent = `Total Cost: ${totalCost}EGP + Single Tent Cost: ${singlevalue}EGP = ${singlevalue+totalCost}EGP`;
+      totalCost+=singlevalue;
+
+      }
+
+    }
+    // Generate a unique serial number
+function generateSerial() {
+  const prefix = "SN"; // Example prefix for Serial Number
+  const timestamp = Date.now(); // Unique timestamp
+  const randomNumber = Math.floor(Math.random() * 10000); // Random 4-digit number
+  return `${prefix}-${timestamp}-${randomNumber}`;
+}
+        form.addEventListener("submit", async (e) => {
+                e.preventDefault();
+                const formData = new FormData(form);
+                
+                
+                const serialNumber = generateSerial(); // Generate serial number
+                formData.append("total cost",totalCost);
+                formData.append("Approve","False");
+                formData.append("serial", serialNumber);
+
+                // Handle the file upload
+                const fileInput = document.getElementById("media");
+                if (fileInput.files.length > 0) {
+                    const file = fileInput.files[0];
+                    const reader = new FileReader();
+
+                    // Size validation here, only less than 2MB allowed
+                    if (file.size > 1024 * 1024 * 2) {
+                        swal("Error", "File size should be less than 2MB.", "error");
+                        return;
+                    }
+
+                    reader.onload = async function () {
+                        formData.append("media", reader.result.split(",")[1]); // Append base64 data
+                        await submitForm(formData);
+                    };
+
+                    reader.readAsDataURL(file);
+                } else {
+                    // No file uploaded
+                    await submitForm(formData);
+                }
+                });
+
+        async function submitForm(formData) {
+            // Get the submit button and change its text to "Loading..."
+            const submitButton = document.querySelector("button[type='submit']");
+            submitButton.disabled = true;
+            submitButton.innerText = "Loading...";
+
+            // Submit the form data to the Google Sheet
+            fetch(scriptURL, { method: "POST", body: formData })
+                .then((response) => {
+                    swal("Done", "Submitted Successfully.", "success");
+                    form.reset();
+                })
+                .catch((error) => {
+                    swal("Error", "Something went wrong. Please try again!", "error");
+                })
+                .finally(() => {
+                    // Reset the submit button back to "Submit"
+                    submitButton.disabled = false;
+                    submitButton.innerText = "Submit";
+                });
+        }
+    numPeopleInput.addEventListener('input', calculateTotalCost);
+    ticketOptionSelect.addEventListener('change', calculateTotalCost);
+    numPeopleInput.addEventListener('input', disable);
+    ticketOptionSelect.addEventListener('change', disable);
+    safariSelect.addEventListener('change', calculateTotalCost);
+  
+    // Validate gender breakdown
+  function validateGender() {
+    const numPeople = parseInt(numPeopleInput.value) || 0;
+    const numMales = parseInt(numMalesInput.value) || 0;
+    const numFemales = parseInt(numFemalesInput.value) || 0;
+
+    if (numMales + numFemales === numPeople) {
+      genderError.style.display = "none";
+    } else {
+      genderError.style.display = "block";
+    }
+  }
+  function validatesingletent() {
+    const numPeople = parseInt(numPeopleInput.value) || 0;
+    const numSingleValue = parseInt(numSingle.value) || 0;
+
+    if (numSingleValue <= numPeople) {
+      singleError.style.display = "none";
+    } else {
+      singleError.style.display = "block";
+    }
+  }
+  function copyToClipboard(text) {
+  // Try using the modern Clipboard API if available
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(
+      () => {
+      },
+      (err) => {
+        console.error('Could not copy text: ', err);
+        
+      }
+    );
+  } else {
+    // Fallback for older browsers (using execCommand)
+    var tempTextArea = document.createElement("textarea");
+    tempTextArea.value = text;
+    document.body.appendChild(tempTextArea);
+    tempTextArea.select();
+    tempTextArea.setSelectionRange(0, 99999); // For mobile devices
+
+    try {
+      var successful = document.execCommand('copy');
+      if (successful) {
+        
+      } 
+    } catch (err) {
+      console.error('Could not copy text: ', err);
+      
+    }
+
+    // Remove the temporary textarea after copying
+    document.body.removeChild(tempTextArea);
+  }
+}
+
+  numSingle.addEventListener("input", validatesingletent);
+  numSingle.addEventListener("input", calculateTotalCost);
+  numMalesInput.addEventListener("input", validateGender);
+  numFemalesInput.addEventListener("input", validateGender);
+    
+    // payment block open
+    paymentMethod.addEventListener("change", function () {
+    const selectedValue = this.value;
+    // Show/Hide sections based on the selected value
+    if (selectedValue === "Instapay") {
+      Upload.style.display = "block";
+      instapaySection.style.display = "block";
+      bankTransferSection.style.display = "none";
+      document.getElementById("instapayId").setAttribute("required", "true");
+
+    } else if (selectedValue === "Bank Transfer") {
+      Upload.style.display = "block";
+      instapaySection.style.display = "none";
+      bankTransferSection.style.display = "block";
+
+    } else {
+      instapaySection.style.display = "none";
+      bankTransferSection.style.display = "none";
+    }
+  });
+    </script>
+  </body>
+</html>

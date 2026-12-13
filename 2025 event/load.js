@@ -1,0 +1,143 @@
+var SHEET_NAME = 'Sheet1';
+var FOLDER_ID = '1aDBByM65RqMgC7YMtCJT_euX1CQzaHew';
+
+function doPost(e) {
+  try {
+    var lock = LockService.getScriptLock();
+    lock.tryLock(10000);
+    
+    var ss = SpreadsheetApp.getActiveSpreadsheet();
+    var sheet = ss.getSheetByName(SHEET_NAME) || ss.insertSheet(SHEET_NAME);
+    
+    // Setup headers if sheet is empty
+    if (sheet.getLastRow() === 0) {
+      var headers = [
+        'Timestamp', 'Full Name', 'Email', 'Phone', 'Gender', 'Age',
+        'Ticket Option', 'Number of People', 'Safari',
+        'Group Members', 'Number of Males', 'Number of Females',
+        'How Did You Hear', 'Special Notes', 
+        'Payment Method', 'Instapay ID', 'Bank Transfer Number', 
+        'Payment Proof URL', 'Total Cost', 'Status', 'Serial Number'
+      ];
+      sheet.getRange(1, 1, 1, headers.length).setValues([headers]);
+    }
+    
+    // Get form data
+    var data = e.parameter;
+    
+    // Generate serial number
+    var serialNumber = 'REG-' + new Date().getTime() + '-' + Math.floor(Math.random() * 1000);
+    
+    // Handle file upload
+    var fileUrl = '';
+    if (data.media && data.media !== '') {
+      try {
+        var folder = DriveApp.getFolderById(FOLDER_ID);
+        var fileName = serialNumber + '_payment.jpg';
+        var fileBlob = Utilities.newBlob(
+          Utilities.base64Decode(data.media),
+          'image/jpeg',
+          fileName
+        );
+        var file = folder.createFile(fileBlob);
+        fileUrl = file.getUrl();
+      } catch (fileError) {
+        console.error('File upload error:', fileError);
+        fileUrl = 'Upload Failed';
+      }
+    }
+    
+    // Calculate total cost based on ticket option
+    var totalCost = 0;
+    var ticketCost = 0;
+    var numPeople = parseInt(data.numPeople) || 1;
+    var safariCost = (data.safari === 'Yes') ? (1000 * numPeople) : 0;
+    
+    // Ticket pricing - ONLY 3 OPTIONS
+    switch(data.ticketOption) {
+      case 'Party Only':
+        ticketCost = 1200;
+        break;
+      case 'Overnight':
+        ticketCost = 2700;
+        break;
+      case 'Two Nights':
+        ticketCost = 5000;
+        break;
+      default:
+        ticketCost = 0;
+    }
+    
+    totalCost = (ticketCost * numPeople) + safariCost;
+    
+    // Prepare row data with gender breakdown
+    var rowData = [
+      new Date(),
+      data.fullName || '',
+      data.email || '',
+      data.phone || '',
+      data.gender || '',
+      data.age || '',
+      data.ticketOption || '',
+      data.numPeople || '1',
+      data.safari || 'No',
+      data.groupMembers || '',
+      data.numMales || '0',
+      data.numFemales || '0',
+      data.hearAbout || '',
+      data.notes || '',
+      data.paymentMethod || '',
+      data.instapayId || '',
+      data.banktransfer || '',
+      fileUrl,
+      totalCost,
+      'Pending',
+      serialNumber
+    ];
+    
+    // Append to sheet
+    sheet.appendRow(rowData);
+    
+    // Format timestamp
+    var lastRow = sheet.getLastRow();
+    sheet.getRange(lastRow, 1).setNumberFormat('yyyy-mm-dd hh:mm:ss');
+    
+    lock.releaseLock();
+    
+    // Return success response
+    return ContentService
+      .createTextOutput(JSON.stringify({
+        success: true,
+        message: 'Registration successful!',
+        serial: serialNumber,
+        row: lastRow,
+        totalCost: totalCost
+      }))
+      .setMimeType(ContentService.MimeType.JSON);
+      
+  } catch (error) {
+    console.error('Error:', error);
+    
+    return ContentService
+      .createTextOutput(JSON.stringify({
+        success: false,
+        error: error.toString(),
+        message: 'Failed to save data. Please try again.'
+      }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+}
+
+function doGet() {
+  return ContentService
+    .createTextOutput(JSON.stringify({
+      status: 'active',
+      message: 'Form submission endpoint is ready',
+      ticketOptions: [
+        {name: 'Party Only', price: 1200},
+        {name: 'Overnight', price: 2700},
+        {name: 'Two Nights', price: 5000}
+      ]
+    }))
+    .setMimeType(ContentService.MimeType.JSON);
+}
