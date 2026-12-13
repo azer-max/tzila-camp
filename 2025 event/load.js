@@ -128,6 +128,40 @@ function doPost(e) {
   }
 }
 
+/**
+ * Run this from Apps Script editor (select getAllSheetData → Run).
+ * Shows all saved Sheet1 rows in Execution log / returns the object.
+ * No web deploy needed.
+ */
+function getAllSheetData() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sheet = ss.getSheetByName(SHEET_NAME) || ss.insertSheet(SHEET_NAME);
+  var lastRow = sheet.getLastRow();
+  var lastCol = sheet.getLastColumn();
+
+  if (lastRow === 0 || lastCol === 0) {
+    Logger.log('Sheet is empty');
+    return { success: true, count: 0, headers: [], data: [] };
+  }
+
+  var values = sheet.getRange(1, 1, lastRow, lastCol).getValues();
+  var headers = values[0];
+  var rows = [];
+
+  for (var i = 1; i < values.length; i++) {
+    var row = {};
+    for (var j = 0; j < headers.length; j++) {
+      var cell = values[i][j];
+      row[headers[j]] = (cell instanceof Date) ? cell.toISOString() : cell;
+    }
+    rows.push(row);
+  }
+
+  var result = { success: true, count: rows.length, headers: headers, data: rows };
+  Logger.log(JSON.stringify(result, null, 2));
+  return result;
+}
+
 function doGet(e) {
   try {
     var action = (e && e.parameter && e.parameter.action) ? e.parameter.action : 'getAll';
